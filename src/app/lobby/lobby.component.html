@@ -1,0 +1,91 @@
+<div class="lobby">
+  <header class="header">
+    <h1 class="title">Vòng Quay May Mắn</h1>
+    <p class="subtitle">Thiết lập phiên quay trước khi bắt đầu</p>
+  </header>
+
+  <main class="content">
+    <!-- Left: Participant grid -->
+    <section class="participants-section" aria-label="Danh sách người tham gia">
+      <div class="section-head">
+        <h2 class="section-title">Người tham gia</h2>
+        @if (!isLoading() && !hasError()) {
+          <span class="count-badge" aria-live="polite">
+            {{ participants().length }} người
+          </span>
+        }
+      </div>
+
+      @if (isLoading()) {
+        <div
+          class="chip-grid"
+          aria-busy="true"
+          aria-label="Đang tải danh sách người tham gia"
+        >
+          @for (n of skeletonItems; track n) {
+            <div class="chip-skeleton" aria-hidden="true"></div>
+          }
+        </div>
+      } @else if (hasError()) {
+        <div class="error-state" role="status">
+          <p class="error-message">Không thể tải danh sách người tham gia.</p>
+          <button class="btn-retry" (click)="retry()">Thử lại</button>
+        </div>
+      } @else {
+        <div class="chip-grid">
+          @for (p of participants(); track p; let i = $index) {
+            <div class="participant-chip" [style.--i]="i" [title]="p">
+              {{ p }}
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Right: Config sidebar -->
+    <aside class="config-sidebar" aria-label="Cài đặt phiên quay">
+      <div class="config-inner">
+        <div class="config-group">
+          <label class="config-label" id="winners-label">Số giải thưởng</label>
+          <div class="stepper" role="group" aria-labelledby="winners-label">
+            <button
+              class="stepper-btn"
+              aria-label="Giảm số giải thưởng"
+              [disabled]="targetWinners() <= 1 || isExiting()"
+              (click)="decrement()"
+            >−</button>
+            <span
+              class="stepper-value"
+              aria-live="polite"
+              aria-atomic="true"
+              aria-label="{{ targetWinners() }} giải thưởng"
+            >{{ targetWinners() }}</span>
+            <button
+              class="stepper-btn"
+              aria-label="Tăng số giải thưởng"
+              [disabled]="targetWinners() >= participants().length || isExiting()"
+              (click)="increment()"
+            >+</button>
+          </div>
+        </div>
+
+        @if (summaryText()) {
+          <p class="summary-text" aria-live="polite">{{ summaryText() }}</p>
+        } @else {
+          <p class="summary-text summary-text--muted">
+            Đang tải người tham gia&hellip;
+          </p>
+        }
+
+        <button
+          class="btn-start"
+          [disabled]="!canStart()"
+          (click)="startSession()"
+          aria-label="Bắt đầu phiên quay vòng quay may mắn"
+        >
+          Bắt đầu
+        </button>
+      </div>
+    </aside>
+  </main>
+</div>

@@ -1,0 +1,584 @@
+// =====================================================
+// LOCAL DESIGN TOKENS — scoped to this screen only
+// (Lobby keeps the global --accent/--bg-* tokens untouched)
+// =====================================================
+:host {
+  --lw-bg-page: #07080d;
+  --lw-title-start: #ffe784;
+  --lw-title-end: #f6b927;
+  --lw-accent: #f6b927;
+  --lw-accent-dim: #dfaf32;
+  --lw-text-main: #f4f4f5;
+  --lw-text-sub: #b8bbc6;
+  --lw-text-muted: #9ca3af;
+  --lw-slot-text: #ffffff;
+  --lw-wedge-a: #24222f;
+  --lw-wedge-b: #1c1a26;
+  --lw-wedge-won: #3a3a44;
+  --lw-wedge-separator: rgba(235, 177, 40, 0.8);
+  --lw-hub-outer: #dfaf32;
+  --lw-hub-mid: #16161c;
+  --lw-progress-bg: rgba(20, 19, 20, 0.88);
+  --lw-progress-border: rgba(246, 185, 39, 0.28);
+  --lw-hof-border: rgba(246, 185, 39, 0.55);
+}
+
+// =====================================================
+// HOST
+// =====================================================
+:host {
+  display: block;
+  height: 100dvh;
+  overflow: hidden;
+  // Lop toi + glow vang phu len tren anh nen de giu do tuong phan cho
+  // chu/vong quay (anh nen goc kha chi tiet, khong che se giam kha nang doc).
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 191, 45, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(11, 12, 17, 0.68) 100%, rgba(7, 8, 13, 0.92) 100%),
+    url('/Background.png') center / cover no-repeat;
+  animation: wheelEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes wheelEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host { animation: none; }
+}
+
+// =====================================================
+// PAGE LAYOUT
+// =====================================================
+.page {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  text-align: center;
+  padding: clamp(0.75rem, 3dvh, 2rem) 1rem clamp(0.25rem, 0.8dvh, 0.5rem);
+  flex-shrink: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.laurel {
+  width: clamp(20px, 2.4vw, 32px);
+  height: auto;
+  color: var(--lw-accent-dim);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  background: linear-gradient(180deg, var(--lw-title-start) 0%, var(--lw-title-end) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--lw-title-end);
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(246, 185, 39, 0.2));
+}
+
+.subtitle {
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  color: var(--lw-text-sub);
+  margin: 0.5rem 0 0;
+}
+
+// 72/28 split main layout
+.content {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 72% 28%;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+}
+
+// =====================================================
+// WHEEL SECTION (left column)
+// =====================================================
+.wheel-section {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.5rem, 1.5dvh, 1rem) 1rem clamp(0.5rem, 2dvh, 2rem);
+  gap: clamp(0.5rem, 1.8dvh, 1.5rem);
+  overflow: hidden;
+}
+
+.progress-card {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 320px;
+  padding: clamp(8px, 1.2dvh, 14px) 28px;
+  background: var(--lw-progress-bg);
+  border: 1px solid var(--lw-progress-border);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.progress-value {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: #ffd447;
+  line-height: 1;
+}
+
+.progress-sep {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.progress-label {
+  font-size: 1rem;
+  color: #d1d5db;
+  margin-left: 0.5rem;
+}
+
+.wheel-wrapper {
+  position: relative;
+  // Bi chan ca boi be rong (34vw) lan chieu cao con lai cua man hinh
+  // (100dvh tru phan header/progress/nut da chiem) de vong quay luon vua
+  // trong 1 man, khong day noi dung tran xuong gay scroll doc.
+  width: clamp(280px, min(34vw, calc(100dvh - 300px)), 600px);
+  background: radial-gradient(circle at 50% 0%, rgba(255, 191, 45, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(11, 12, 17, 0.88) 100%, rgba(7, 8, 13, 0.92) 100%),
+    url('/Background.png') center / cover no-repeat;
+  aspect-ratio: 1;
+  flex-shrink: 1;
+  min-height: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(246, 185, 39, 0.45),
+    0 0 35px rgba(246, 185, 39, 0.12),
+    inset 0 0 24px rgba(255, 255, 255, 0.03);
+}
+
+.wheel-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 32px rgba(0, 0, 0, 0.55));
+}
+
+.wheel-pointer {
+  filter: drop-shadow(0 6px 18px rgba(246, 185, 39, 0.35));
+}
+
+// =====================================================
+// CTA BUTTON
+// =====================================================
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-spin {
+  position: relative;
+  width: 300px;
+  aspect-ratio: 483 / 121;
+  height: auto;
+  border: none;
+  background: url('/ButtonSpin.png') center / 100% 100% no-repeat;
+  color: #fff8e6;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+
+  &:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 14px rgba(246, 185, 39, 0.3));
+  }
+
+  &:not(:disabled):active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    filter: grayscale(0.6) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    cursor: not-allowed;
+  }
+
+  &.done {
+    color: var(--lw-text-sub);
+  }
+
+  &.spinning {
+    opacity: 0.92;
+    animation: pulse 1s ease-in-out infinite;
+  }
+}
+
+// Nhan chu duoc canh giua rieng, lech xuong ~15% chieu cao vi bang do
+// trong anh nam thap hon tam hinh (vien anh co khoang trong phia tren).
+.btn-spin-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3.25rem;
+  transform: translateY(14.9%);
+  pointer-events: none;
+}
+
+// =====================================================
+// HALL OF FAME (right column)
+// =====================================================
+.hall-of-fame {
+  display: flex;
+  flex-direction: column;
+  margin: 24px;
+  // Padding lon hon binh thuong de noi dung khong bi de len vien khung vang
+  // cua anh nen (ListWin.png la mot khung trang tri, khong phai nen phang).
+  padding: 60px 46px;
+  overflow: hidden;
+  background: url('/ListWin.png') center / 100% 100% no-repeat;
+  box-shadow: 0 0 32px rgba(246, 185, 39, 0.05);
+}
+
+.hof-header {
+  text-align: center;
+  gap: 0.9rem;
+  padding: 0 8px 1.25rem;
+}
+
+.hof-trophy {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--lw-accent);
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lw-accent);
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.hof-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hof-title {
+  font-size: clamp(1.4rem, 1.8vw, 1.7rem);
+  font-weight: 700;
+  color: #ffd35a;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.hof-underline {
+  width: 42px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--lw-accent), transparent);
+}
+
+// Empty state
+.hof-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.hof-empty-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--lw-accent);
+  opacity: 0.22;
+  margin-bottom: 0.4rem;
+}
+
+.hof-empty-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffd35a;
+  margin: 0;
+}
+
+.hof-empty-hint {
+  font-size: 0.875rem;
+  color: var(--lw-text-muted);
+  margin: 0.2rem 0 0;
+}
+
+// Winner list
+.hof-list {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lw-hof-border) transparent;
+}
+
+.hof-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  transition: background 0.15s ease;
+  animation: slideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.hof-rank {
+  flex-shrink: 0;
+  width: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--lw-text-muted);
+}
+
+.hof-avatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--lw-text-main);
+}
+
+.rank-gold .hof-rank { color: #ffd447; }
+.rank-gold .hof-avatar {
+  background: linear-gradient(180deg, #ffe46b, #f5b92e);
+  color: #151515;
+}
+
+.rank-silver .hof-rank { color: #d7dbe0; }
+.rank-silver .hof-avatar {
+  background: linear-gradient(180deg, #e7eaee, #b6bcc4);
+  color: #151515;
+}
+
+.rank-bronze .hof-rank { color: #d59a63; }
+.rank-bronze .hof-avatar {
+  background: linear-gradient(180deg, #d99b64, #a8663a);
+  color: #151515;
+}
+
+.hof-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.hof-id {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lw-text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hof-time {
+  font-size: 0.72rem;
+  color: var(--lw-text-muted);
+}
+
+// =====================================================
+// POPUP
+// =====================================================
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.popup-card {
+  background: url('/popup.png') center / 100% 100% no-repeat;
+  padding: 2.75rem 2.5rem 2.25rem;
+  text-align: center;
+  max-width: 480px;
+  width: 100%;
+  aspect-ratio: 577 / 333;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: scaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.popup-congrats {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--lw-text-sub);
+  letter-spacing: 0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.popup-winner-id {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--lw-accent);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+  text-shadow: 0 0 24px rgba(246, 185, 39, 0.4);
+}
+
+.popup-sub {
+  font-size: 0.9rem;
+  color: var(--lw-text-sub);
+  margin: 0 0 0.4rem;
+}
+
+.popup-rank {
+  font-size: 0.8rem;
+  color: var(--lw-text-sub);
+  opacity: 0.7;
+  margin: 0;
+}
+
+// =====================================================
+// KEYFRAMES
+// =====================================================
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.75); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+// =====================================================
+// RESPONSIVE
+// =====================================================
+@media (max-width: 1199px) {
+  .wheel-wrapper {
+    width: clamp(260px, min(42vw, calc(100dvh - 300px)), 500px);
+  }
+
+  .content {
+    grid-template-columns: 66% 34%;
+  }
+}
+
+@media (max-width: 768px) {
+  // Man hinh doc/mobile: cho phep cuon tu nhien thay vi ep vua 1 man,
+  // vi xep chong 1 cot (header, progress, wheel, nut, Hall of Fame)
+  // se qua chat neu bi gioi han cung trong 100dvh.
+  :host,
+  .page {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    overflow: visible;
+  }
+
+  .wheel-section {
+    padding: 1rem 0.75rem 1.5rem;
+  }
+
+  .wheel-wrapper {
+    width: min(90vw, 420px);
+  }
+
+  .btn-spin {
+    width: 240px;
+    height: 60px;
+    font-size: 1.1rem;
+  }
+
+  .hall-of-fame {
+    margin: 0.75rem;
+    max-height: 44dvh;
+    padding: 28px 20px;
+  }
+
+  .hof-list {
+    max-height: calc(44dvh - 6rem);
+  }
+
+  .laurel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hof-item {
+    animation: none;
+  }
+}

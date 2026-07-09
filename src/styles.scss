@@ -1,1 +1,38 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles - dark gala theme */
+
+:root {
+  --bg-page: #0a0a0f;
+  --bg-url: url("../public/Background.png");
+  --bg-surface: #15151d;
+  --bg-card: #1a1a26;
+  --border-color: rgba(245, 197, 66, 0.18);
+  --accent: #f5c542;
+  --accent-dim: #e0a82e;
+  --text-main: #f5f5f0;
+  --text-sub: #9ca3af;
+  --wedge-a: #1e1e2a;
+  --wedge-b: #2a2333;
+  --wedge-won: #3a3a44;
+  /* radius scale */
+  --radius-chip: 8px;
+  --radius-compact: 12px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  /* overlay */
+  --overlay-scrim: rgba(0, 0, 0, 0.75);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--bg-url);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

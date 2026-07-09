@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-29T00:00:00.000Z",
+  "title": "Design System: Lucky Mahar",
+  "extensions": {
+    "colorMeta": {
+      "broadcast-gold": {
+        "role": "primary",
+        "displayName": "Broadcast Gold",
+        "canonical": "#f5c542",
+        "tonalRamp": ["#1a1100", "#2d1f00", "#463200", "#624800", "#836100", "#c29520", "#f5c542", "#ffe89a"]
+      },
+      "gold-dim": {
+        "role": "primary",
+        "displayName": "Dimmed Gold",
+        "canonical": "#e0a82e",
+        "tonalRamp": ["#170e00", "#281900", "#3e2700", "#583900", "#784e00", "#a37000", "#e0a82e", "#f5d07a"]
+      },
+      "void-stage": {
+        "role": "neutral",
+        "displayName": "Void Stage",
+        "canonical": "#0a0a0f",
+        "tonalRamp": ["#050508", "#0a0a0f", "#10101a", "#1a1a26", "#252535", "#333347", "#454558", "#6b6b7d"]
+      },
+      "deep-stage": {
+        "role": "neutral",
+        "displayName": "Deep Stage",
+        "canonical": "#15151d",
+        "tonalRamp": ["#070710", "#15151d", "#1f1f2e", "#2b2b3e", "#3a3a50", "#4f4f67", "#6a6a84", "#9090a8"]
+      },
+      "card-shadow": {
+        "role": "neutral",
+        "displayName": "Card Shadow",
+        "canonical": "#1a1a26",
+        "tonalRamp": ["#0a0a14", "#1a1a26", "#252538", "#30304a", "#3f3f5c", "#545470", "#6e6e8a", "#9494b0"]
+      },
+      "studio-white": {
+        "role": "neutral",
+        "displayName": "Studio White",
+        "canonical": "#f5f5f0",
+        "tonalRamp": ["#161614", "#2a2a28", "#424240", "#5e5e5c", "#7f7f7d", "#a5a5a2", "#d0d0cc", "#f5f5f0"]
+      },
+      "muted-signal": {
+        "role": "neutral",
+        "displayName": "Muted Signal",
+        "canonical": "#9ca3af",
+        "tonalRamp": ["#1a1d22", "#2c3038", "#3f4450", "#545a65", "#6b7280", "#9ca3af", "#c4c9d2", "#e8eaee"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page title only. Always Broadcast Gold. Never used for body or supporting text." },
+      "title": { "displayName": "Title", "purpose": "Counter values, section headers. Appears in Broadcast Gold or Studio White depending on context." },
+      "body": { "displayName": "Body", "purpose": "Subtitle, table data, popup supporting copy. Studio White for primary, Muted Signal for supporting." },
+      "label": { "displayName": "Label", "purpose": "Table headers, status indicators. The only uppercase text in the system." }
+    },
+    "shadows": [
+      { "name": "wheel-cinematic", "value": "filter: drop-shadow(0 4px 32px rgba(0,0,0,0.6))", "purpose": "Applied to the SVG wheel element. Deep, diffuse stage-light shadow." },
+      { "name": "button-glow", "value": "0 4px 20px rgba(245,197,66,0.35)", "purpose": "Default gold glow on the spin button." },
+      { "name": "button-glow-hover", "value": "0 6px 28px rgba(245,197,66,0.5)", "purpose": "Intensified gold glow on spin button hover." },
+      { "name": "popup-gold-ambient", "value": "0 0 60px rgba(245,197,66,0.15)", "purpose": "Wide gold ambient on winner popup card." },
+      { "name": "popup-black-lift", "value": "0 24px 64px rgba(0,0,0,0.6)", "purpose": "Deep black shadow lifting popup card off stage. Used with popup-gold-ambient." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default deceleration for entrance animations (slide-in rows)." },
+      { "name": "ease-spring-popup", "value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "purpose": "Spring entrance for the winner popup card. Creates physical presence at the reveal moment." },
+      { "name": "ease-in-spin", "value": "power1.in (GSAP)", "purpose": "Wheel acceleration phase (0.6s)." },
+      { "name": "ease-out-spin", "value": "power4.out (GSAP)", "purpose": "Wheel deceleration phase (5s). The dramatic slowdown is the tension." },
+      { "name": "state-transition", "value": "0.15s ease", "purpose": "Button hover/active state changes." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "768px", "purpose": "Stack wheel above Hall of Fame. Single column layout." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Spin Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action. Initiates the wheel spin. High-voltage restraint: dominant on screen, intentional in its weight.",
+      "html": "<button class=\"ds-btn-spin\">Quay Ngay!</button>",
+      "css": ".ds-btn-spin { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 2rem; min-width: 160px; background: #f5c542; color: #0a0a0f; border: none; border-radius: 999px; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 20px rgba(245,197,66,0.35); transition: transform 0.15s ease, box-shadow 0.15s ease; white-space: nowrap; } .ds-btn-spin:hover { box-shadow: 0 6px 28px rgba(245,197,66,0.5); transform: translateY(-1px); } .ds-btn-spin:active { transform: translateY(2px) scale(0.97); } .ds-btn-spin:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }"
+    },
+    {
+      "name": "Export Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action. Exports results to CSV. Ghost style — recedes until all winners are drawn, then becomes the hero.",
+      "html": "<button class=\"ds-btn-ghost\">Xuất Kết Quả</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 2rem; background: transparent; color: #f5c542; border: 1.5px solid #f5c542; border-radius: 999px; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; white-space: nowrap; } .ds-btn-ghost:hover { background: rgba(245,197,66,0.1); } .ds-btn-ghost:active { transform: translateY(2px) scale(0.97); } .ds-btn-ghost.highlight { background: rgba(245,197,66,0.12); box-shadow: 0 0 16px rgba(245,197,66,0.2); }"
+    },
+    {
+      "name": "Winner Popup Card",
+      "kind": "card",
+      "refersTo": "popup-card",
+      "description": "The peak moment. Reveals the winner after each spin. Should feel like a TV reveal card.",
+      "html": "<div class=\"ds-popup-card\"><p class=\"ds-popup-label\">CHÚC MỪNG</p><p class=\"ds-popup-winner\">User_07</p><p class=\"ds-popup-sub\">đã trúng giải may mắn</p><p class=\"ds-popup-rank\">Người thứ 3 trong tổng số 10 giải</p><button class=\"ds-btn-ghost\" style=\"margin-top:1.75rem\">Đóng</button></div>",
+      "css": ".ds-popup-card { background: #1a1a26; border: 1px solid rgba(245,197,66,0.18); border-radius: 20px; padding: 2.5rem 2rem; text-align: center; max-width: 380px; width: 100%; box-shadow: 0 0 60px rgba(245,197,66,0.15), 0 24px 64px rgba(0,0,0,0.6); font-family: 'Segoe UI', system-ui, sans-serif; } .ds-popup-label { font-size: 1rem; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.12em; margin: 0 0 0.5rem; } .ds-popup-winner { font-size: 2.4rem; font-weight: 800; color: #f5c542; letter-spacing: -0.02em; margin: 0 0 0.5rem; text-shadow: 0 0 24px rgba(245,197,66,0.4); } .ds-popup-sub { font-size: 0.9rem; color: #9ca3af; margin: 0 0 0.4rem; } .ds-popup-rank { font-size: 0.8rem; color: #9ca3af; opacity: 0.7; margin: 0 0 1.75rem; }"
+    },
+    {
+      "name": "Hall of Fame Table",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "The winner list. Minimal, readable at broadcast resolution. Not a card grid — a real table.",
+      "html": "<div class=\"ds-hof\"><h2 class=\"ds-hof-title\"><span aria-hidden=\"true\">🏆</span> Hall of Fame</h2><table class=\"ds-hof-table\"><thead><tr><th>STT</th><th>Người tham gia</th><th>Thời gian</th></tr></thead><tbody><tr><td class=\"ds-hof-rank\">1</td><td class=\"ds-hof-id\">User_07</td><td class=\"ds-hof-time\">20:14:32</td></tr></tbody></table></div>",
+      "css": ".ds-hof { background: #15151d; padding: 1.25rem 1rem; font-family: 'Segoe UI', system-ui, sans-serif; } .ds-hof-title { font-size: 1rem; font-weight: 700; color: #f5c542; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; } .ds-hof-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; } .ds-hof-table thead th { text-align: left; color: #9ca3af; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0 0.5rem 0.6rem; border-bottom: 1px solid rgba(245,197,66,0.18); } .ds-hof-table td { padding: 0.55rem 0.5rem; border-bottom: 1px solid rgba(245,197,66,0.07); color: #f5f5f0; } .ds-hof-rank { color: #9ca3af; font-size: 0.78rem; width: 2rem; } .ds-hof-id { font-weight: 600; color: #f5c542; } .ds-hof-time { color: #9ca3af; font-size: 0.78rem; white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Golden Hour Draw",
+    "overview": "Lucky Mahar is a ceremony, not an app. It is built for a specific moment: the breath before the wheel lands, the tension of the slowdown, the rush of the reveal. The visual system exists entirely in service of that moment. Every design choice — the near-black stage, the single gold accent, the spare controls — amplifies the drama of the spin rather than competing with it.\n\nThe palette is a stage setup: near-void backgrounds that force the eye to the wheel, one chromatic color (Broadcast Gold) reserved for what matters most, and a single-family type system that is readable at a glance and invisible the rest of the time. This is not a productivity tool. It is a broadcast prop — designed to look extraordinary on a stream frame.\n\nThe system explicitly rejects two failure modes. The first is generic SaaS: gradient-heavy, blue-primary — a treatment that drains all event energy. The second is cheap casino: neon overload, red-black velvet, stacked gold filters — a treatment that undermines the streamer's credibility.",
+    "keyCharacteristics": [
+      "Single chromatic accent (Broadcast Gold) against a near-black tonal stage",
+      "Elevation via glow — gold light, not hard shadows",
+      "Readable at broadcast resolution; every label survives a stream thumbnail",
+      "Controlled animation: the spin builds tension, the reveal is the payoff, idle state is calm",
+      "Vietnamese-language UI with full diacritic support"
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Broadcast Gold is the only color with chromatic energy on the entire surface. It marks winners, controls, and moments of importance. No second accent color, no tinted gradients, no secondary palette. Its rarity is what makes it read as reward.", "section": "colors" },
+      { "name": "The Void-First Rule", "body": "Start from the darkest surface and build up through tonal steps. Never introduce a light surface unnecessarily. The drama comes from density, not from decoration.", "section": "colors" },
+      { "name": "The Weight-Only Hierarchy Rule", "body": "Typography hierarchy is established by weight and size alone — no color switching for hierarchy, no italic for emphasis, no decorative fonts.", "section": "typography" },
+      { "name": "The Uppercase Lock Rule", "body": "Uppercase text appears only at the Label level (table headers). Uppercase at larger sizes or as a heading technique is prohibited — it reads as AI scaffold, not design voice.", "section": "typography" },
+      { "name": "The Glow-Not-Lift Rule", "body": "Shadows serve as glow, not as physical lift cues. The gold shadows suggest radiated light, not material elevation. Hard architectural drop-shadows are prohibited on UI surfaces. Reserve those for the SVG wheel only.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use Broadcast Gold exclusively as the chromatic accent — on controls, winners, and moments of importance only.",
+      "Do keep idle state calm. The spin button should glow; nothing else should demand attention before the wheel is spinning.",
+      "Do size the wheel as the dominant visual element on every layout.",
+      "Do use filter: drop-shadow on the SVG wheel. The deep shadow is part of the stage-light effect.",
+      "Do scale the popup entrance with a spring curve — physical presence matters at the moment of reveal.",
+      "Do include @media (prefers-reduced-motion: reduce) alternatives for every animation.",
+      "Do use aria-live on the winner counter and state changes."
+    ],
+    "donts": [
+      "Don't introduce a second accent color. Not even for highlights. The gold withdraws; nothing else fills its place.",
+      "Don't use gradient text (background-clip: text) on any element.",
+      "Don't use glassmorphism (backdrop-filter: blur) as decoration.",
+      "Don't use uppercase text above the Label level.",
+      "Don't use bounce or elastic easing except on the popup entrance where the spring is deliberate.",
+      "Don't add border-left color stripes to cards, list items, or rows.",
+      "Don't make the interface look like generic startup software — no blue primary, no gradient hero.",
+      "Don't add casino-aesthetic elements: red and black velvet, neon overloads, stacked gold glow on every surface.",
+      "Don't use light backgrounds. The system is dark-native."
+    ]
+  }
+}
