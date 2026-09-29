@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SessionService } from '../session.service';
 
 @Component({
@@ -21,11 +21,15 @@ import { SessionService } from '../session.service';
 export class LobbyComponent implements OnInit {
   private readonly sessionService = inject(SessionService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
+  private eventId: number | null = null;
 
   readonly participants = signal<string[]>([]);
   readonly targetWinners = signal(10);
   readonly isLoading = signal(true);
   readonly hasError = signal(false);
+  readonly errorMessage = signal('Không thể tải danh sách người tham gia.');
   readonly isExiting = signal(false);
 
   readonly canStart = computed(
@@ -45,22 +49,38 @@ export class LobbyComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    const raw = this.route.snapshot.queryParamMap.get('eventId');
+    const parsed = raw ? Number(raw) : NaN;
+
+    if (!raw || !Number.isFinite(parsed)) {
+      this.errorMessage.set(
+        'Thiếu eventId trên đường dẫn. Vui lòng mở lại link dạng /lobby?eventId=...'
+      );
+      this.hasError.set(true);
+      this.isLoading.set(false);
+      return;
+    }
+
+    this.eventId = parsed;
     this.fetchParticipants();
   }
 
   private fetchParticipants(): void {
+    if (this.eventId === null) return;
     this.isLoading.set(true);
     this.hasError.set(false);
 
-    // Simulated API call — replace with real HttpClient call
-    setTimeout(() => {
-      const names = Array.from(
-        { length: 30 },
-        (_, i) => `User_${String(i + 1).padStart(2, '0')}`
-      );
-      this.participants.set(names);
-      this.isLoading.set(false);
-    }, 1800);
+    this.sessionService.fetchTop30(this.eventId).subscribe({
+      next: names => {
+        this.participants.set(names);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('Không thể tải danh sách người tham gia.');
+        this.hasError.set(true);
+        this.isLoading.set(false);
+      },
+    });
   }
 
   retry(): void {
@@ -68,7 +88,8 @@ export class LobbyComponent implements OnInit {
   }
 
   increment(): void {
-    const max = this.participants().length;
+    // Server luon quay dung 10 nguoi thang (MAX_WINNERS), khong the vuot qua.
+    const max = Math.min(this.participants().length, 10);
     this.targetWinners.update(v => Math.min(v + 1, max));
   }
 
@@ -77,7 +98,8 @@ export class LobbyComponent implements OnInit {
   }
 
   startSession(): void {
-    if (!this.canStart()) return;
+    if (!this.canStart() || this.eventId === null) return;
+    this.sessionService.eventId.set(this.eventId);
     this.sessionService.participants.set(this.participants());
     this.sessionService.targetWinners.set(this.targetWinners());
     this.isExiting.set(true);

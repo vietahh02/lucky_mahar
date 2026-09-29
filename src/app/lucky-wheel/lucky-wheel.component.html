@@ -21,7 +21,7 @@
         <path d="M22 50 C27 52 31 54 34 57" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       </svg>
     </div>
-    <p class="subtitle">Chọn ngẫu nhiên {{ TARGET_WINNERS }} người thắng từ 30 người tham gia</p>
+    <p class="subtitle">Chọn ngẫu nhiên {{ TARGET_WINNERS }} người thắng từ {{ participantCount }} người tham gia</p>
   </header>
 
   <main class="content">
@@ -39,7 +39,7 @@
           viewBox="0 0 400 400"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Vòng quay may mắn với 30 người tham gia"
+          [attr.aria-label]="'Vòng quay may mắn với ' + participantCount + ' người tham gia'"
         >
           <!-- Vien ngoai trang tri -->
           <circle cx="200" cy="200" r="196" fill="none" stroke="var(--lw-accent-dim)" stroke-width="1.5" opacity="0.35" />

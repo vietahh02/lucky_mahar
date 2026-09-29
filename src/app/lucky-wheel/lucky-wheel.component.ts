@@ -57,6 +57,11 @@ export class LuckyWheelComponent implements OnDestroy {
       ? this.sessionService.participants()
       : Array.from({ length: 30 }, (_, i) => `User_${String(i + 1).padStart(2, '0')}`);
 
+  /** So o vong quay = so nguoi tham gia thuc te (khong con co dinh 30). */
+  readonly participantCount = this.allUsers.length;
+
+  private readonly degPerSlot = 360 / this.allUsers.length;
+
   readonly TARGET_WINNERS =
     this.sessionService.targetWinners() > 0
       ? this.sessionService.targetWinners()
@@ -135,7 +140,7 @@ export class LuckyWheelComponent implements OnDestroy {
     // Wrap API call so errors produce a fallback value instead of erroring the forkJoin.
     // Without this, a network error fires the error handler immediately,
     // bypassing the timer and making the wheel stop before MIN_SPIN_MS.
-    const winner$ = this.sessionService.fetchWinner(eligibleParticipants).pipe(
+    const winner$ = this.sessionService.revealNext().pipe(
       catchError(() => {
         const fallback =
           eligibleParticipants[Math.floor(Math.random() * eligibleParticipants.length)];
@@ -209,7 +214,7 @@ export class LuckyWheelComponent implements OnDestroy {
     }
 
     const slot = this.allUsers.indexOf(resolvedId);
-    const slotCenter = slot * 12 + 6; // goc giua cua o (do, tu 12 gio CW)
+    const slotCenter = slot * this.degPerSlot + this.degPerSlot / 2; // goc giua cua o (do, tu 12 gio CW)
     const targetMod = (360 - slotCenter) % 360;
     const curR = this.spinProxy.r;
     const curMod = ((curR % 360) + 360) % 360;
@@ -319,16 +324,17 @@ export class LuckyWheelComponent implements OnDestroy {
   }
 
   /**
-   * Tinh toan geometry (path SVG, vi tri nhan) cho 30 o vong quay.
+   * Tinh toan geometry (path SVG, vi tri nhan) cho tung o vong quay.
+   * So o = so nguoi tham gia thuc te, moi o rong 360/soNguoi do.
    * Goc tinh tu 12 gio, tang theo chieu kim dong ho.
    * x = cx + r*sin(rad), y = cy - r*cos(rad)
    */
   private computeSlotGeometry(): SlotGeometry[] {
     // rLabel dat o giua ban kinh hub va vien de nhan chay doc theo huong tam ra ngoai
     // (khong phai theo huong tiep tuyen), vi khoang trong doc ban kinh (~150px) rong hon
-    // nhieu so voi be rong tiep tuyen cua 1 o 12 do (~27px o r=128) - tranh chong chu.
+    // nhieu so voi be rong tiep tuyen cua 1 o (~27px o r=128 khi co 30 o) - tranh chong chu.
     const cx = 200, cy = 200, r = 190, rLabel = 120;
-    const DEG_PER_SLOT = 12; // 360 / 30
+    const DEG_PER_SLOT = this.degPerSlot;
 
     return (this.allUsers as string[]).map((id, i) => {
       const startDeg = i * DEG_PER_SLOT;

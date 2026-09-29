@@ -28,7 +28,7 @@
         </div>
       } @else if (hasError()) {
         <div class="error-state" role="status">
-          <p class="error-message">Không thể tải danh sách người tham gia.</p>
+          <p class="error-message">{{ errorMessage() }}</p>
           <button class="btn-retry" (click)="retry()">Thử lại</button>
         </div>
       } @else {
